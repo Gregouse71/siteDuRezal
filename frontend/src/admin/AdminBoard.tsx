@@ -12,6 +12,17 @@ import useConversionService from "../services/conversion.service";
 import { AccountXLSX } from "../models/accountXLSX";
 import useCSVService from "../services/csv.service";
 
+const LINKS = [
+    { label: "Zeus (routeur pfSense principal)", link: "https://10.100.0.251:1337" },
+    { label: "Hades (routeur pfSense de secours)", link: "https://10.100.0.252:1337" },
+    { label: "PVE (nouveau serveur)", link: "https://10.100.1.56:8006" },
+    { label: "PVE2 (ancien serveur)", link: "https://10.100.1.57:8006" },
+    { label: "Nuclias (gestion des bornes)", link: "https://10.100.1.74:30001" },
+    { label: "Grafana (monitoring)", link: "https://clio.rezal-mdm.com/grafana" },
+    { label: "Documentation Administrateur", link: "http://gitlab.rezal-mdm.com/root/administrator" },
+    { label: "Page de statut (sur le serveur OVH du BDE)", link: "http://statut.rezal-mdm.com/index.txt" },
+];
+
 export default function AdminBoard(props: any) {
     return (
         <div className="admin-board-layout">
@@ -52,48 +63,14 @@ export default function AdminBoard(props: any) {
                 <section id="links">
                     <h2>Liens utiles</h2>
                     <ul className="useful-links-list">
-                        <li>
-                            <span>Zeus (routeur pfSense principal)</span>
-                            <a href="https://10.100.0.251:1337" target="_blank" rel="noreferrer">
-                                https://10.100.0.251:1337
-                            </a>
-                        </li>
-                        <li>
-                            <span>Hades (routeur pfSense de secours)</span>
-                            <a href="https://10.100.0.252:1337" target="_blank" rel="noreferrer">
-                                https://10.100.0.252:1337
-                            </a>
-                        </li>
-                        <li>
-                            <span>PVE (nouveau serveur)</span>
-                            <a href="https://10.100.1.56:8006" target="_blank" rel="noreferrer">
-                                https://10.100.1.56:8006
-                            </a>
-                        </li>
-                        <li>
-                            <span>PVE2 (ancien serveur)</span>
-                            <a href="https://10.100.1.57:8006" target="_blank" rel="noreferrer">
-                                https://10.100.1.57:8006
-                            </a>
-                        </li>
-                        <li>
-                            <span>Nuclias (gestion des bornes)</span>
-                            <a href="https://10.100.1.74:30001" target="_blank" rel="noreferrer">
-                                https://10.100.1.74:30001
-                            </a>
-                        </li>
-                        <li>
-                            <span>Grafana (monitoring)</span>
-                            <a href="https://clio.rezal-mdm.com/grafana" target="_blank" rel="noreferrer">
-                                https://clio.rezal-mdm.com/grafana
-                            </a>
-                        </li>
-                        <li>
-                            <span>Documentation Administrateur</span>
-                            <a href="http://gitlab.rezal-mdm.com/root/administrator" target="_blank" rel="noreferrer">
-                                GitLab Administrator
-                            </a>
-                        </li>
+                        {LINKS.map(({ label, link }, ind) => (
+                            <li key={ind}>
+                                <span>{label}</span>
+                                <a href={link} target="_blank" rel="noreferrer">
+                                    {link}
+                                </a>
+                            </li>
+                        ))}
                     </ul>
                 </section>
             </main>
